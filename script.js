@@ -242,3 +242,20 @@ if (galeria && fotosGaleria.length) {
     iniciarGaleriaAutomatica();
   });
 }
+
+
+/* LIVRO DE RECLAMAÇÕES ELETRÓNICO */
+(function inserirLivroReclamacoes(){
+  if (document.querySelector(".livro-reclamacoes-flutuante")) return;
+  const link = document.createElement("a");
+  link.className = "livro-reclamacoes-flutuante";
+  if (document.querySelector(".mobile-bottom-menu")) {
+    link.classList.add("acima-menu-mobile");
+  }
+  link.href = "https://www.livroreclamacoes.pt/";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", "Livro de Reclamações Eletrónico (abre numa nova janela)");
+  link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3-3-6-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-4-1-7-1-10 2z"/><path d="M12 7v14"/></svg><span>Livro de<br>Reclamações</span>';
+  document.body.appendChild(link);
+})();
